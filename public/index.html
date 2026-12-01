@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f8">
+  <title>Atoms-zyh · 应用工作台</title>
+  <link rel="icon" href="/atom-mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/ui.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15m1-10H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2zM8 8h8m-8 5h5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-2 16"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 7 2.5 2.5L9 5m3 2h9m-18 9 2.5 2.5L9 14m3 2h9"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9m-3-7h6m-3 0v4m6 1 2-2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8H5a2 2 0 0 1 0-4l12-2v6M4 7v12a2 2 0 0 0 2 2h14v-5m0-5V8m1 8h-5a2 2 0 0 1 0-5h5z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-layer" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zm1 5 9 5 9-5m-18 5 9 4 9-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </defs></svg>
+
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="fold-mark" aria-hidden="true"></span><span class="wordmark">Atoms-zyh</span><span class="brand-divider"></span><span class="brand-caption">应用工作台</span></div>
+      <nav aria-label="项目操作">
+        <button id="projects-button" class="nav-button"><svg class="icon"><use href="#i-grid"/></svg>项目库</button>
+        <button id="new-button" class="nav-button new-button"><svg class="icon"><use href="#i-plus"/></svg>新建项目</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="project-head">
+      <div class="project-heading">
+        <div class="project-trail"><button id="trail-projects">我的项目</button><svg class="icon"><use href="#i-chevron"/></svg><span>工作区</span></div>
+        <div class="title-row"><h1 id="project-title">未命名项目</h1><button id="rename-button" class="icon-btn rename-btn" aria-label="重命名项目" title="重命名项目"><svg class="icon"><use href="#i-edit"/></svg></button></div>
+      </div>
+      <div class="project-actions">
+        <span class="saved" id="save-state" role="status"><i></i>已保存到本机</span>
+        <button id="published-button" class="quiet-btn" hidden>公开链接<svg class="icon"><use href="#i-external"/></svg></button>
+        <button id="publish-button" class="btn primary" disabled><svg class="icon"><use href="#i-upload"/></svg><span>发布应用</span></button>
+      </div>
+    </div>
+
+    <div class="mobile-tabs" aria-label="工作区面板"><button id="mobile-chat" aria-pressed="true">构建对话</button><button id="mobile-preview" aria-pressed="false">应用预览</button></div>
+    <div class="panels" id="panels" data-mobile="chat">
+      <section class="panel conversation" aria-labelledby="chat-heading">
+        <header class="panel-head"><div class="head-label"><svg class="icon"><use href="#i-chat"/></svg><h2 id="chat-heading">构建对话</h2></div></header>
+        <div id="conversation-body" class="conversation-body" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <form id="composer" class="composer">
+            <textarea id="prompt" rows="2" maxlength="12000" placeholder="描述你的应用，或提出修改…" aria-label="应用需求"></textarea>
+            <div class="composer-actions"><span class="key-hint"><kbd>⇧</kbd><kbd>↵</kbd> 换行</span><button id="send-button" class="send-button" type="submit" title="发送需求" aria-label="发送需求" disabled><svg class="icon"><use href="#i-up"/></svg></button></div>
+          </form>
+        </div>
+      </section>
+      <section class="panel result" aria-label="应用输出">
+        <header class="preview-head">
+          <div class="segmented" aria-label="输出视图"><button id="preview-tab" aria-pressed="true"><svg class="icon"><use href="#i-eye"/></svg>预览</button><button id="source-tab" aria-pressed="false"><svg class="icon"><use href="#i-code"/></svg>源码</button></div>
+          <div class="device-tools" aria-label="预览尺寸"><button class="icon-btn" id="desktop" aria-pressed="true" aria-label="桌面尺寸" title="桌面尺寸"><svg class="icon"><use href="#i-desktop"/></svg></button><button class="icon-btn" id="phone" aria-pressed="false" aria-label="手机尺寸" title="手机尺寸"><svg class="icon"><use href="#i-mobile"/></svg></button></div>
+        </header>
+        <div class="stage" id="stage">
+          <div id="preview-frame" class="preview-frame" hidden></div>
+          <div class="empty-canvas" id="empty-canvas">
+            <img class="orbital-art" src="/orbit.webp" width="1536" height="1024" alt="" fetchpriority="high">
+            <div class="canvas-copy"><h2 id="empty-title">你的应用将在这里运行</h2><p id="empty-caption">发送第一条需求，开始构建应用。</p></div>
+          </div>
+          <pre id="source-view" tabindex="0" aria-label="生成的 HTML 源码" hidden><code id="source-code"></code></pre>
+          <div id="runtime-error" role="status" hidden></div>
+        </div>
+        <footer class="preview-foot"><span><i class="state-dot" id="stage-dot"></i><span id="stage-state">等待生成</span></span><span><svg class="icon"><use href="#i-layer"/></svg>应用沙箱</span></footer>
+      </section>
+    </div>
+  </main>
+  <dialog id="project-dialog" aria-labelledby="library-title">
+    <div class="dialog-head"><h2 id="library-title">项目库</h2><button class="icon-btn close-dialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div id="project-list"></div><div class="dialog-foot"><button id="library-new" class="btn primary"><svg class="icon"><use href="#i-plus"/></svg>新建项目</button></div>
+  </dialog>
+  <dialog id="rename-dialog" aria-labelledby="rename-title"><form id="rename-form"><div class="dialog-head"><h2 id="rename-title">重命名项目</h2><button class="icon-btn close-dialog" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><label for="rename-input">项目名称</label><input id="rename-input" type="text" maxlength="60" required><div class="dialog-foot"><button class="btn primary" type="submit">保存名称</button></div></form></dialog>
+  <dialog id="publish-dialog" aria-labelledby="publish-title">
+    <div class="dialog-head"><h2 id="publish-title">应用已发布</h2><button class="icon-btn close-dialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p>任何人都可以通过此链接打开已发布的应用。</p><label for="public-url">公开链接</label><input id="public-url" readonly>
+    <div class="dialog-foot"><a id="open-public" class="btn secondary" target="_blank" rel="noopener noreferrer">打开应用<svg class="icon"><use href="#i-external"/></svg></a><button id="copy-url" class="btn primary"><svg class="icon"><use href="#i-copy"/></svg><span>复制链接</span></button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

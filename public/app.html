@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>应用 · Atoms-zyh</title>
+  <link rel="icon" href="/atom-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/viewer.css">
+  <script type="module" src="/published.js"></script>
+</head>
+<body>
+  <main id="viewer" aria-label="已发布的应用"></main>
+  <section class="status" id="status" role="status">
+    <div class="status-panel">
+      <div class="brand"><img src="/atom-mark.svg" width="32" height="32" alt="">Atoms-zyh</div>
+      <p id="status-text">正在打开应用…</p>
+      <button id="retry" hidden>重新加载</button>
+    </div>
+  </section>
+  <aside id="notice" role="alert" hidden>
+    <span id="notice-text"></span>
+    <button id="dismiss" aria-label="关闭错误提示">×</button>
+  </aside>
+</body>
+</html>
